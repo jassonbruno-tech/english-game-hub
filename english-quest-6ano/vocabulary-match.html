@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>English Quest 6º ano — Vocabulary Adventure</title>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--cyan:#00eaff;--purple:#7c3aed;--gold:#ffe66d;--green:#22c55e;--red:#ef4444}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#164897,#07142f 48%,#17042e)}
+body{display:flex;justify-content:center}
+button{font:inherit}
+.app{width:min(100%,720px);height:100dvh;padding:8px;display:flex;flex-direction:column;gap:7px}
+.top{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:linear-gradient(135deg,#1d4ed8,#7c3aed 52%,#e11d48);border-radius:18px;padding:9px 12px;border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 22px #0006}
+.top h1{margin:0;font-size:clamp(24px,4vw,36px);font-weight:1000;text-shadow:0 2px 0 #102c7d}
+.top p{margin:3px 0 0;font-size:12px;font-weight:900;color:#fff7c2}.school-meta{margin-top:3px;font-size:10.5px;font-weight:900;color:#eaf2ff;opacity:.96}.school-meta{margin-top:3px;font-size:10.5px;font-weight:900;color:#eaf2ff;opacity:.96}
+.team-badge{background:#fff;color:#1d4ed8;border-radius:999px;padding:8px 11px;font-weight:1000;font-size:12px;white-space:nowrap}
+.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.pill{background:linear-gradient(180deg,rgba(23,48,117,.98),rgba(14,21,65,.98));border:1px solid rgba(255,230,109,.35);padding:6px 3px;border-radius:12px;text-align:center;font-size:10px;font-weight:1000;box-shadow:0 5px 15px rgba(0,0,0,.18)}
+.pill b{display:block;color:var(--gold);font-size:16px;margin-top:2px}
+.game{min-height:0;flex:1;background:linear-gradient(180deg,rgba(8,18,52,.94),rgba(18,8,54,.94));border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:8px;box-shadow:0 14px 38px rgba(0,0,0,.32);display:flex;flex-direction:column}
+.board-title{text-align:center;margin:0 0 4px;color:#fff7c2;font-size:clamp(17px,3vw,23px);font-weight:1000}
+.status{text-align:center;color:var(--gold);font-weight:900;min-height:18px;font-size:12px;margin-bottom:5px}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0}
+.col{display:grid;grid-template-rows:auto repeat(6,1fr);gap:8px;min-height:0}
+.col h2{margin:0;text-align:center;color:#dbeafe;font-size:12px}
+.word{min-height:0;border:1px solid rgba(255,255,255,.18);border-radius:15px;padding:9px 10px;background:linear-gradient(180deg,rgba(26,65,135,.72),rgba(12,29,81,.8));color:#fff;font-weight:1000;font-size:clamp(16px,2.4vw,22px);line-height:1.15;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.16);transition:transform .12s,filter .12s,box-shadow .12s;display:flex;align-items:center;justify-content:center;text-align:center}
+#right .word{background:linear-gradient(180deg,rgba(115,48,190,.65),rgba(57,22,117,.82))}
+.word:active{transform:scale(.97)}
+.word.sel{outline:3px solid var(--gold);filter:brightness(1.22);box-shadow:0 0 18px rgba(255,230,109,.62)}
+.word.matched{background:linear-gradient(135deg,#16a34a,#4ade80)!important;color:#052e16;animation:correctCard .56s ease;box-shadow:0 0 30px rgba(74,222,128,.98);border-color:#86efac}
+.word.wrong{background:linear-gradient(135deg,#991b1b,#ef4444)!important;color:#fff;animation:shake .4s ease;box-shadow:0 0 18px rgba(239,68,68,.7);border-color:#fecaca}
+@keyframes correctCard{0%{transform:scale(1)}35%{transform:scale(1.09) rotate(-1deg);filter:brightness(1.5)}70%{transform:scale(1.04) rotate(1deg)}100%{transform:scale(1)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.bottom{display:flex;justify-content:space-between;gap:8px;align-items:center;background:linear-gradient(180deg,rgba(23,48,117,.98),rgba(14,21,65,.98));border:1px solid rgba(255,230,109,.25);border-radius:12px;padding:6px 9px;font-size:10px;font-weight:900;color:#dbeafe}
+.progress{color:#fff7c2}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:80;background:radial-gradient(circle,#fff 0,#7dffce 20%,rgba(0,234,255,.78) 48%,rgba(124,58,237,.56) 72%,transparent 100%)}
+#flash.go{animation:flash .68s ease-out}
+@keyframes flash{0%{opacity:0}16%{opacity:.94}36%{opacity:.18}53%{opacity:.72}100%{opacity:0}}
+.spark{position:fixed;z-index:81;pointer-events:none;font-size:22px;animation:sparkFly .8s ease-out forwards}
+@keyframes sparkFly{from{transform:translate(0,0) scale(.5) rotate(0);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.35) rotate(260deg);opacity:0}}
+.overlay{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);padding:18px}
+.hidden{display:none!important}
+.modal{width:min(100%,520px);max-height:94vh;overflow:auto;text-align:center;border-radius:28px;padding:24px;background:linear-gradient(160deg,#101d5a,#421060);border:1px solid rgba(255,255,255,.2);box-shadow:0 0 60px rgba(0,234,255,.28);color:#fff}
+.modal h2{margin:0;color:var(--gold);font-size:30px}.modal p{line-height:1.4;font-weight:850;color:#e5edff}.btn{width:100%;padding:13px;border:0;border-radius:15px;background:linear-gradient(135deg,var(--gold),#22c55e);font-weight:1000;font-size:15px;cursor:pointer;color:#10203a}
+.rank-list{display:grid;gap:6px;margin:10px 0}.rank{display:grid;grid-template-columns:38px 1fr auto;gap:6px;background:#fff;color:#172033;border-radius:12px;padding:8px;align-items:center;text-align:left;font-weight:1000}.rank:nth-child(1){background:linear-gradient(135deg,#ffe66d,#fff7c2)}.rank:nth-child(2){background:linear-gradient(135deg,#dfe7ef,#fff)}.rank:nth-child(3){background:linear-gradient(135deg,#e7a76c,#ffd6b0)}
+.waiting{font-size:17px;color:#fff7c2;font-weight:1000}.effect{margin:12px auto 4px;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,#e7f7ff,#fff5b8);color:#174f9c;font-size:17px;font-weight:1000}.general-title{margin:14px 0 5px;color:#fff7c2;font-size:18px;font-weight:1000}.release{margin-top:12px;background:linear-gradient(135deg,#ffb52e,#ff5fa3);color:#fff}.next-count{font-size:88px;font-weight:1000;color:var(--gold);margin:8px 0;text-shadow:0 4px 0 #7c3aed}.next-name{font-size:clamp(28px,5vw,48px);font-weight:1000;color:var(--gold);margin-top:4px}
+@media(max-height:720px){.app{padding:5px;gap:5px}.top{padding:6px 9px}.top h1{font-size:26px}.top p{font-size:9px}.team-badge{padding:6px 8px;font-size:10px}.pill{padding:4px 2px;font-size:8px}.pill b{font-size:13px}.game{padding:6px}.word{font-size:15px;padding:6px 8px}.bottom{padding:4px 7px;font-size:8.5px}}
+@media(max-width:560px){.app{width:100%;padding:5px}.top h1{font-size:22px}.top p{font-size:9px}.word{font-size:15px;padding:7px}.board{gap:6px}.col{gap:6px}}
+
+.flags{display:inline-flex;gap:.14em;align-items:center;vertical-align:.08em;margin-left:.12em}
+.flag{display:inline-block;width:1.35em;height:.82em;border-radius:.08em;box-shadow:0 0 0 1px #ffffff88;position:relative;overflow:hidden;flex:none}
+.flag-us{background:repeating-linear-gradient(to bottom,#b22234 0 7.69%,#fff 7.69% 15.38%)}
+.flag-us:before{content:"";position:absolute;left:0;top:0;width:42%;height:54%;background:#3c3b6e}
+.flag-uk{background:linear-gradient(33deg,transparent 43%,#fff 43% 57%,transparent 57%),linear-gradient(-33deg,transparent 43%,#fff 43% 57%,transparent 57%),linear-gradient(90deg,transparent 39%,#fff 39% 61%,transparent 61%),linear-gradient(0deg,transparent 35%,#fff 35% 65%,transparent 65%),#012169}
+.flag-uk:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 44%,#c8102e 44% 56%,transparent 56%),linear-gradient(0deg,transparent 41%,#c8102e 41% 59%,transparent 59%)}
+
+.app{width:min(100%,560px);height:auto;min-height:100dvh;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+.game{flex:1;min-height:280px}
+.col{grid-template-rows:auto repeat(3,minmax(48px,1fr))}
+.word{font-size:clamp(16px,4.5vw,23px);min-height:48px;overflow-wrap:anywhere}
+.top h1{font-size:clamp(17px,4.5vw,26px)}
+.team-badge{border:0;min-height:44px}
+.hud{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pill{font-size:clamp(9px,2.6vw,12px)}
+.bottom{font-size:12px;flex-wrap:wrap}
+.modal{max-height:90dvh;padding:18px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main class="app">
+ <section class="top"><div><h1>🧩 VOCABULARY MATCH</h1><p>ENGLISH QUEST • 6º ANO • FASE 1</p></div><button class="team-badge" id="teamBadge" type="button" aria-label="Ativar ou desativar sons">🔊 Som</button></section>
+ <section class="hud">
+  <div class="pill">NA TELA<b id="roundHud">3 pares</b></div>
+  <div class="pill">ACERTOS<b id="correctHud">0</b></div>
+  <div class="pill">ERROS<b id="wrongHud">0</b></div>
+  <div class="pill">PONTOS<b id="pointsHud">0</b></div>
+  <div class="pill">PROGRESSO<b id="matchedHud">0/15</b></div>
+ </section>
+ <section class="game">
+  <h2 class="board-title" id="boardTitle">Encontre os pares</h2>
+  <div class="status" id="status">Escolha um item em inglês e encontre o significado.</div>
+  <div class="board">
+   <div class="col" id="left"><h2><span class="flag flag-uk" aria-label="Reino Unido"></span> ENGLISH</h2></div>
+   <div class="col" id="right"><h2>🇧🇷 PORTUGUÊS</h2></div>
+  </div>
+ </section>
+ <section class="bottom"><span>Selecione um item de cada lado.</span><span class="progress">Treinamento individual</span></section>
+</main>
+<div id="flash"></div>
+<audio id="sndOk" src="../success.wav" preload="auto"></audio>
+<audio id="sndCombo" src="../combo.wav" preload="auto"></audio>
+<audio id="sndBad" src="../error.wav" preload="auto"></audio>
+<audio id="sndWin" src="../victory.wav" preload="auto"></audio>
+<div class="overlay" id="loading"><div class="modal"><h2>🏝️ Vocabulary Adventure</h2><p id="loadText">Combine 15 palavras em inglês com seus significados. A cada acerto, um novo par aparece. Cada erro reduz 20 XP da pontuação final. Você nunca será eliminado!</p><p>Modo treinamento • resultado neste aparelho</p><button class="btn" id="startBtn">START — JOGAR</button></div></div>
+<div class="overlay hidden" id="finish"><div class="modal"><h2>🏆 FASE CONCLUÍDA!</h2><p id="finishSummary"></p><div class="effect" id="effectPhrase"></div><p id="waiting">Resultado local — ranking online ainda não conectado.</p><button class="btn" id="releaseBtn">JOGAR NOVAMENTE</button></div></div>
+<script>
+const GROUPS=[[["backpack","mochila"],["notebook","caderno"],["pencil","lápis"],["pen","caneta"],["eraser","borracha"],["ruler","régua"],["book","livro"],["scissors","tesoura"],["glue","cola"],["pencil case","estojo"],["board","quadro"],["paper","papel"],["classroom","sala de aula"],["library","biblioteca"],["school","escola"],["playground","pátio de recreação"],["teacher","professor / professora"],["student","estudante"],["computer","computador"],["school bus","ônibus escolar"]],[["mother","mãe"],["father","pai"],["sister","irmã"],["brother","irmão"],["grandmother","avó"],["grandfather","avô"],["aunt","tia"],["uncle","tio"],["cousin","primo / prima"],["son","filho"],["daughter","filha"],["parents","pais"],["family","família"],["baby","bebê"],["children","crianças / filhos"],["grandparents","avós"],["grandson","neto"],["granddaughter","neta"],["husband","marido"],["wife","esposa"]],[["living room","sala de estar"],["bedroom","quarto"],["bathroom","banheiro"],["kitchen","cozinha"],["dining room","sala de jantar"],["laundry room","lavanderia"],["hallway","corredor"],["garden","jardim"],["garage","garagem"],["gate","portão"],["roof","telhado"],["wall","parede / muro"],["balcony","varanda"],["sofa","sofá"],["bed","cama"],["table","mesa"],["chair","cadeira"],["fridge","geladeira"],["window","janela"],["door","porta"]],[["dog","cachorro"],["cat","gato"],["bird","pássaro"],["fish","peixe"],["rabbit","coelho"],["hamster","hamster"],["turtle","tartaruga"],["horse","cavalo"],["cow","vaca"],["pig","porco"],["duck","pato"],["chicken","galinha"],["sheep","ovelha"],["goat","cabra"],["lion","leão"],["tiger","tigre"],["elephant","elefante"],["monkey","macaco"],["snake","cobra"],["frog","sapo"]],[["red","vermelho"],["blue","azul"],["green","verde"],["yellow","amarelo"],["black","preto"],["white","branco"],["pink","rosa"],["purple","roxo"],["orange","laranja"],["brown","marrom"],["gray","cinza"],["golden","dourado"],["music","música"],["song","canção"],["guitar","violão / guitarra"],["piano","piano"],["drums","bateria"],["singer","cantor / cantora"],["band","banda"],["flute","flauta"]],[["wake up","acordar"],["get up","levantar-se"],["eat","comer"],["drink","beber"],["sleep","dormir"],["read","ler"],["write","escrever"],["study","estudar"],["run","correr"],["walk","caminhar"],["jump","pular"],["swim","nadar"],["dance","dançar"],["sing","cantar"],["listen","escutar"],["watch","assistir / observar"],["draw","desenhar"],["brush your teeth","escovar os dentes"],["have breakfast","tomar café da manhã"],["go to school","ir à escola"]]];
+const BANK=GROUPS.flat();
+const TOTAL=15, CAP=3;
+let order=[],correct=0,wrong=0,matched=0,nextIndex=0,visible=[],selectedLeft=null,selectedRight=null,locked=false,finished=false,combo=0,sound=true;
+const $=id=>document.getElementById(id);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function candidateOrder(){const extras=shuffle([0,1,2,3,4,5]).slice(0,3);return shuffle(GROUPS.flatMap((g,i)=>shuffle(g.map((_,j)=>i*20+j)).slice(0,extras.includes(i)?3:2)))}
+function rawPoints(){return Math.max(0,correct*100-wrong*20)}
+function paintHud(){$('correctHud').textContent=correct;$('wrongHud').textContent=wrong;$('pointsHud').textContent=rawPoints();$('matchedHud').textContent=matched+'/'+TOTAL;$('roundHud').textContent=Math.min(visible.length,CAP)+' pares'}
+function refillVisible(){
+  while(visible.length<CAP && nextIndex<order.length){
+    const idx=order[nextIndex++];
+    visible.push({idx,key:'k'+nextIndex,en:BANK[idx][0],pt:BANK[idx][1]});
+  }
+}
+function renderBoard(){
+  refillVisible();
+  const left=shuffle(visible),right=shuffle(visible);
+  $('left').innerHTML='<h2><span class="flag flag-uk" aria-label="Reino Unido"></span> ENGLISH</h2>';$('right').innerHTML='<h2>🇧🇷 PORTUGUÊS</h2>';
+  selectedLeft=selectedRight=null;locked=false;
+  left.forEach(p=>{const b=document.createElement('button');b.className='word';b.dataset.key=p.key;b.textContent=p.en;b.onclick=()=>choose('left',b,p);$('left').appendChild(b)});
+  right.forEach(p=>{const b=document.createElement('button');b.className='word';b.dataset.key=p.key;b.textContent=p.pt;b.onclick=()=>choose('right',b,p);$('right').appendChild(b)});
+  $('boardTitle').textContent='Encontre os pares — '+matched+' de '+TOTAL+' concluídos';
+  $('status').textContent=nextIndex<order.length?'Acertou? O par sai e uma nova combinação entra automaticamente.':'Últimas combinações! Termine os pares que restam.';
+  paintHud();
+}
+function choose(side,b,p){
+ if(locked||b.classList.contains('matched'))return;
+ const container=side==='left'?$('left'):$('right');container.querySelectorAll('.word:not(.matched)').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+ if(side==='left')selectedLeft={b,p};else selectedRight={b,p};
+ if(selectedLeft&&selectedRight)checkPair();
+}
+function play(id,vol=.65){if(!sound)return;try{const a=$(id);a.pause();a.currentTime=0;a.volume=vol;a.play().catch(()=>{})}catch(e){}}
+function celebrate(btn){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,icons=['✨','⭐','💫','🎉','✅'];
+ for(let i=0;i<12;i++){const s=document.createElement('span');s.className='spark';s.textContent=icons[i%icons.length];s.style.left=cx+'px';s.style.top=cy+'px';s.style.setProperty('--x',(Math.random()*220-110)+'px');s.style.setProperty('--y',(Math.random()*-220-35)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),850)}
+ 
+}
+function checkPair(){
+ locked=true;const ok=selectedLeft.p.key===selectedRight.p.key;
+ if(ok){
+   correct++;matched++;combo++;
+   const lb=selectedLeft.b,rb=selectedRight.b,key=selectedLeft.p.key;
+   lb.classList.remove('sel');rb.classList.remove('sel');lb.classList.add('matched');rb.classList.add('matched');
+   $('status').textContent=combo%3===0?'🔥 COMBO! Excelente!':'✅ Par correto! Nova combinação entrando...';
+   celebrate(rb);play(combo%3===0?'sndCombo':'sndOk',.72);paintHud();
+   selectedLeft=selectedRight=null;
+   setTimeout(()=>{
+     visible=visible.filter(x=>x.key!==key);
+     if(matched>=TOTAL){finishGame();return}
+     renderBoard();
+   },620);
+ }else{
+   wrong++;combo=0;
+   const lb=selectedLeft.b,rb=selectedRight.b;
+   lb.classList.add('wrong');rb.classList.add('wrong');
+   $('status').textContent='💪 Keep going! Continue tentando.';
+   play('sndBad',.45);paintHud();
+   setTimeout(()=>{lb.classList.remove('sel','wrong');rb.classList.remove('sel','wrong');selectedLeft=selectedRight=null;locked=false},430);
+ }
+}
+function init(){
+ order=candidateOrder();nextIndex=0;visible=[];
+ $('loading').classList.add('hidden');renderBoard();
+}
+function finishGame(){
+ if(finished)return;finished=true;play('sndWin',.55);
+ $('finish').classList.remove('hidden');
+ $('finishSummary').textContent=correct+' pares • '+wrong+' tentativas incorretas • '+rawPoints()+' XP';
+ $('effectPhrase').textContent=wrong===0?'Perfect game! Você acertou todos de primeira!':rawPoints()>=1200?'Great job! Excelente desempenho!':"Don't give up! Você completou a fase. Continue praticando!";
+ try{let best=Number(localStorage.getItem('englishQuest6PracticeBest')||0);localStorage.setItem('englishQuest6PracticeBest',String(Math.max(best,rawPoints())));$('waiting').textContent='Seu recorde neste aparelho: '+Math.max(best,rawPoints())+' XP • modo treinamento, sem ranking online.'}catch(e){}
+ document.querySelectorAll('.word').forEach(b=>b.disabled=true);
+}
+$('startBtn').onclick=init;
+$('releaseBtn').onclick=()=>location.reload();
+$('teamBadge').onclick=()=>{sound=!sound;$('teamBadge').textContent=sound?'🔊 Som':'🔇 Som';if(!sound)document.querySelectorAll('audio').forEach(a=>a.pause())};
+</script></body></html>
